@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+ <section class="data-measurement">
+  <h2>Data Measurement</h2>
+
+  <div class="data-display">
+    <p id="centralTime">0h 0m 0s</p>
+    <p id="centralData">0 MB</p>
+  </div>
+
+  <div class="measurement-inputs">
+    <input type="number" id="inputHours" placeholder="Hours" min="0">
+    <input type="number" id="inputMinutes" placeholder="Minutes" min="0" max="59">
+    <input type="number" id="inputSeconds" placeholder="Seconds" min="0" max="59">
+    <input type="number" id="inputData" placeholder="Data Used (MB)" min="0">
+
+    <button id="saveBtn">💾 Save Measurement</button>
+    <button id="resetBtn">🗑 Reset All</button>
+  </div>
+
+  <div class="measurement-history-panel">
+    <h3 class="history-header">Saved Measurements</h3>
+    <div id="historyContainer">
+      <p style="opacity:0.6; text-align:center;">No saved measurements</p>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Inputs
+  const inputHours = document.getElementById("inputHours");
+  const inputMinutes = document.getElementById("inputMinutes");
+  const inputSeconds = document.getElementById("inputSeconds");
+  const inputData = document.getElementById("inputData");
+
+  // Buttons
+  const saveBtn = document.getElementById("saveBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  // Display
+  const centralTime = document.getElementById("centralTime");
+  const centralData = document.getElementById("centralData");
+  const historyContainer = document.getElementById("historyContainer");
+
+  const STORAGE_KEY = "myMeasurementHistory";
+
+  // Utility to get current date/time
+  function getFormattedDate() {
+    return new Date().toLocaleString();
+  }
+
+  // Load history from localStorage
+  function loadHistory() {
+    const data = localStorage.getItem(STORAGE_KEY);
+    return data ? JSON.parse(data) : [];
+  }
+
+  // Save history to localStorage
+  function saveHistory(history) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  }
+
+  // Update main display
+  function updateDisplay(hours, minutes, seconds, dataMB) {
+    centralTime.textContent = `${hours}h ${minutes}m ${seconds}s`;
+    centralData.textContent = `${dataMB} MB`;
+  }
+
+  // Render history list
+  function renderHistory() {
+    const history = loadHistory();
+    historyContainer.innerHTML = "";
+
+    if (history.length === 0) {
+      historyContainer.innerHTML = `<p style="opacity:0.6;text-align:center;">No saved measurements</p>`;
+      return;
+    }
+
+    history.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.classList.add("measurement-item");
+      div.innerHTML = `
+        <div class="info">
+          <span>⏱ ${item.hours}h ${item.minutes}m ${item.seconds}s | 📡 ${item.dataMB} MB</span>
+          <small>${item.date}</small>
+        </div>
+        <button class="delete-btn" data-index="${index}">✖</button>
+      `;
+      historyContainer.appendChild(div);
+    });
+
+    // Add delete functionality
+    document.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = btn.dataset.index;
+        deleteMeasurement(idx);
+      });
+    });
+  }
+
+  // Delete single measurement
+  function deleteMeasurement(index) {
+    const history = loadHistory();
+    history.splice(index, 1);
+    saveHistory(history);
+    renderHistory();
+  }
+
+  // Save measurement
+  function saveMeasurement() {
+    const hours = parseInt(inputHours.value) || 0;
+    const minutes = parseInt(inputMinutes.value) || 0;
+    const seconds = parseInt(inputSeconds.value) || 0;
+    const dataMB = parseFloat(inputData.value) || 0;
+
+    if (hours === 0 && minutes === 0 && seconds === 0 && dataMB === 0) {
+      alert("⚠ Enter some values first!");
+      return;
+    }
+
+    const newEntry = { hours, minutes, seconds, dataMB, date: getFormattedDate() };
+    const history = loadHistory();
+    history.unshift(newEntry); // newest first
+    saveHistory(history);
+
+    updateDisplay(hours, minutes, seconds, dataMB);
+    renderHistory();
+
+    // Clear inputs
+    inputHours.value = "";
+    inputMinutes.value = "";
+    inputSeconds.value = "";
+    inputData.value = "";
+  }
+
+  // Reset all measurements
+  function resetAll() {
+    if (confirm("Are you sure you want to reset all measurements?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+      updateDisplay(0, 0, 0, 0);
+    }
+  }
+
+  // Event listeners
+  saveBtn.addEventListener("click", saveMeasurement);
+  resetBtn.addEventListener("click", resetAll);
+
+  // Initial render
+  renderHistory();
+});
+
+function sendHeightToParent() {
+  const height = document.body.scrollHeight;
+  parent.postMessage({ iframeHeight: height }, "*");
+}
+
+// Send height on load
+window.addEventListener("DOMContentLoaded", sendHeightToParent);
+// Optional: update height if content changes
+const observer = new MutationObserver(sendHeightToParent);
+observer.observe(document.body, { childList: true, subtree: true });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Online Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- LEFT PANEL -->
+  <aside class="panel left-panel">
+    
+    <!-- PROFILE -->
+    <div class="profile">
+      <img src="photo_2026-02-09_12-39-42.jpg" alt="Profile" class="profile-img">
+      <h2 class="profile-name">Rahima Wali</h2>
+      <p class="profile-email">rahima@gmail.com</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Time Online</h3>
+        <p id="timeOnline">0h 0m 0s</p>
+      </div>
+      <div class="stat-card">
+        <h3>Data Usage</h3>
+        <p id="dataUsed">0 KB</p>
+      </div>
+    </div>
+<div class="generate-report-icons">
+  <!-- Generate Report -->
+  <button class="icon-btn-small" title="Generate Report">📊</button>
+
+  <!-- Open Hello Page as link -->
+  <a href="hello.html" class="icon-btn-small" title="Open Hello Page">📈</a>
+
+  <!-- Download PDF -->
+  <button class="icon-btn-small" title="Download PDF">📄</button>
+</div>
+
+
+    <!-- NOTES / MESSAGES -->
+    <div class="messages">
+      <h3>Notes / Messages</h3>
+      <div id="messagesContainer">
+        <div class="notes-section">
+          <div class="note-input">
+            <input type="text" id="noteTitle" placeholder="Note Title">
+            <textarea id="noteContent" placeholder="Write your note..."></textarea>
+            <button id="addNote">Add Note</button>
+          </div>
+          <div id="notesList"></div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="panel right-panel">
+
+  <!-- CENTER DATA MEASUREMENT -->
+  <section class="data-measurement">
+    <h2>Data Measurement</h2>
+    <div class="data-display">
+      <p id="centralTime">0h 0m 0s</p>
+      <p id="centralData">0 KB</p>
+    </div>
+  </section>
+
+  <!-- ANALOG CLOCK -->
+  <section class="clock-section">
+    <h2>Analog Clock</h2>
+    <canvas id="analogClock" width="250" height="250"></canvas>
+  </section>
+
+  <!-- TIMER & STOPWATCH -->
+  <section class="timer-stopwatch-section">
+    <div class="timer-stopwatch">
+
+      <!-- TIMER -->
+      <div class="timer-card">
+        <h3>Countdown Timer</h3>
+        <p id="timerDisplay">00:00:00</p>
+        <div class="timer-inputs">
+          <input type="number" id="timerHours" placeholder="HH" min="0">
+          <input type="number" id="timerMinutes" placeholder="MM" min="0" max="59">
+          <input type="number" id="timerSeconds" placeholder="SS" min="0" max="59">
+        </div>
+        <div class="timer-buttons">
+          <button id="startTimer">Start</button>
+          <button id="pauseTimer">Pause</button>
+          <button id="resetTimer">Reset</button>
+        </div>
+      </div>
+
+      <!-- STOPWATCH -->
+      <div class="stopwatch-card">
+        <h3>Stopwatch</h3>
+        <p id="stopwatchDisplay">00:00:00</p>
+        <div class="stopwatch-buttons">
+          <button id="startStopwatch">Start</button>
+          <button id="pauseStopwatch">Pause</button>
+          <button id="resetStopwatch">Reset</button>
+          <button id="lapStopwatch">Lap</button>
+        </div>
+        <div id="lapContainer"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALARMS -->
+  <section class="alarm-section">
+    <h2>Alarms</h2>
+    <div class="alarm-card">
+      <h3>Set Alarm</h3>
+      <div class="alarm-inputs">
+        <input type="time" id="alarmTime">
+        <input type="text" id="alarmLabel" placeholder="Label (optional)">
+        <button id="addAlarm">Add Alarm</button>
+      </div>
+      <div id="alarmList"></div>
+    </div>
+    <audio id="alarmAudio" src="https://www.soundjay.com/button/beep-07.mp3" preload="auto"></audio>
+  </section>
+
+ <section class="calendar-section">
+  <h2>Calendar</h2>
+  <div class="calendar-header">
+    <button id="prevMonth">‹</button>
+    <h3 id="currentMonthYear">Month Year</h3>
+    <button id="nextMonth">›</button>
+  </div>
+  <div class="calendar-days">
+    <!-- Day names will go here -->
+  </div>
+  <div class="calendar-grid" id="calendarGrid">
+    <!-- Days and events will be generated dynamically -->
+  </div>
+
+  <!-- Event Modal -->
+  <div class="event-modal" id="eventModal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Add Event</h3>
+      <input type="text" id="eventTitle" placeholder="Event Title">
+      <input type="color" id="eventColor" value="#00b894">
+      <div class="modal-buttons">
+        <button id="saveEvent">Save</button>
+        <button id="deleteEvent">Delete</button>
+        <button id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- Notes Linked to Calendar -->
+<div class="calendar-notes">
+  <h3>Notes for <span id="selectedDateDisplay">--</span></h3>
+  <div class="note-input">
+    <input type="text" id="calendarNoteTitle" placeholder="Note Title">
+    <textarea id="calendarNoteContent" placeholder="Write your note..."></textarea>
+    <button id="addCalendarNote">Add Note</button>
+  </div>
+  <div id="calendarNotesList"></div>
+</div>
+
+</section>
+
+
+  <!-- ACTIVITY REPORT -->
+  <section class="report-section">
+    <div class="report-card">
+      <h3>Activity Report</h3>
+      <canvas id="reportChart" width="400" height="250"></canvas>
+      <div class="report-buttons">
+        <button id="generateReport">Generate Report</button>
+        <button id="exportReport">Export as PDF</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
